@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: integracao de sistemas Camel-POC
+  autoconfigure:
+    exclude:
+      # Necessário para impedir falha de startup no Camel 4.5.0 + Spring Boot 4
+      - org.apache.camel.spring.boot.actuate.health.CamelAvailabilityCheckAutoConfiguration
+      - org.apache.camel.spring.boot.actuate.info.CamelInfoAutoConfiguration
+
+server:
+  port: 8080
+
+logging:
+  level:
+    root: INFO
+    org.apache.camel: INFO
+    com.rvm.poc.integracao: DEBUG
